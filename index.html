@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Superstore Sales & Profit Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-row">
+      <a class="brand" href="index.html">Superstore Explorer</a>
+      <nav aria-label="Primary navigation">
+        <a class="active" href="index.html">Visualization</a>
+        <a href="documentation.html">Documentation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FA26 · Visualizing Info · Final Project</p>
+        <h1>Interactive Superstore Sales &amp; Profit Explorer</h1>
+        <p class="lede">Explore how product category, customer segment, geography, and time influence sales and profitability in Tableau's Sample Superstore data.</p>
+      </div>
+      <div class="author-block">
+        <span>Student</span>
+        <strong>Oluwaseyi Oginni</strong>
+      </div>
+    </section>
+
+    <section class="control-panel" aria-label="Dashboard filters">
+      <div class="control">
+        <label for="regionFilter">Region</label>
+        <select id="regionFilter"><option value="All">All Regions</option></select>
+      </div>
+      <div class="control">
+        <label for="segmentFilter">Customer Segment</label>
+        <select id="segmentFilter"><option value="All">All Segments</option></select>
+      </div>
+      <div class="control">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter"><option value="All">All Categories</option></select>
+      </div>
+      <div class="control action-control">
+        <label>&nbsp;</label>
+        <button id="resetFilters" class="button secondary" type="button">Reset filters</button>
+      </div>
+      <div id="selectionStatus" class="selection-status" aria-live="polite"></div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi-card">
+        <span class="kpi-label">Sales</span>
+        <strong id="kpiSales">—</strong>
+        <small>within current selection</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Profit</span>
+        <strong id="kpiProfit">—</strong>
+        <small>within current selection</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Profit Margin</span>
+        <strong id="kpiMargin">—</strong>
+        <small>profit ÷ sales</small>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Transactions</span>
+        <strong id="kpiRows">—</strong>
+        <small>order-line records</small>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="chart-card wide" id="profitCard">
+        <div class="chart-heading">
+          <div>
+            <p class="chart-kicker">Product performance</p>
+            <h2>Profit by Sub-Category</h2>
+            <p>Bars share a common zero baseline. Click a bar to use that sub-category as a linked selection in the other views.</p>
+          </div>
+          <div class="legend compact"><span><i class="swatch positive"></i> Profit</span><span><i class="swatch negative"></i> Loss</span></div>
+        </div>
+        <div id="profitChart" class="chart" aria-label="Horizontal bar chart of profit by product sub-category"></div>
+      </article>
+
+      <article class="chart-card" id="trendCard">
+        <div class="chart-heading split">
+          <div>
+            <p class="chart-kicker">Time</p>
+            <h2>Monthly Trend</h2>
+            <p>Switch the metric to compare seasonal sales and profit patterns.</p>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Trend metric">
+            <button class="toggle active" data-metric="Sales" type="button">Sales</button>
+            <button class="toggle" data-metric="Profit" type="button">Profit</button>
+          </div>
+        </div>
+        <div id="trendChart" class="chart" aria-label="Line chart of monthly sales or profit"></div>
+      </article>
+
+      <article class="chart-card" id="scatterCard">
+        <div class="chart-heading">
+          <div>
+            <p class="chart-kicker">Geography</p>
+            <h2>State/Province Sales vs. Profit</h2>
+            <p>Each point is a state or province. Points below the zero line are loss-making.</p>
+          </div>
+        </div>
+        <div id="scatterChart" class="chart" aria-label="Scatterplot comparing state sales and profit"></div>
+      </article>
+    </section>
+
+    <section class="reading-note">
+      <h2>How to explore</h2>
+      <p>Start with the filters, then click a sub-category bar. Hover over bars, monthly points, or state/province points for exact values. Use <strong>Reset filters</strong> to return to the full dataset.</p>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="status" aria-hidden="true"></div>
+
+  <footer>
+    <div class="shell">Oluwaseyi Oginni · FA26 Visualizing Info · D3 Final Project</div>
+  </footer>
+
+  <script src="js/d3.v3.min.js"></script>
+  <script src="js/visualization.js"></script>
+</body>
+</html>
