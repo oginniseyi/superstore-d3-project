@@ -13,7 +13,7 @@
 - `js/visualization.js` — data loading, aggregation, scales, axes, rendering, filters, tooltips, and linked interaction
 - `css/style.css` — project styling
 - `images/` — wireframe and screenshots used in documentation
-- `video-script.txt` — 2–4 minute narration script
+
 
 ## Recommended GitHub repository
 
@@ -43,7 +43,7 @@ For the GitHub username **oginniseyi**, the expected Pages URLs will be:
 ## Add the required YouTube video
 
 1. Use a screen recorder while the published visualization is open in Chrome.
-2. Follow `video-script.txt`; keep the recording between 2 and 4 minutes.
+2. Record a 2–4 minute narrated demonstration of the visualization.
 3. Upload the video to YouTube. Unlisted is normally sufficient unless your instructor requires Public.
 4. On YouTube, choose **Share → Embed** and copy the iframe code.
 5. Open `documentation.html` in GitHub's editor.
